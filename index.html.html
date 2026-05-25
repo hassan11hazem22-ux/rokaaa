@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكاننا الخاص بـ Roka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #120d16;
+            --accent-soft: #ffb7b2;
+            --text-color: #e0dbe3;
+            --card-bg: #1d1624;
+        }
+
+        * {
+            box-sizing: border-box; margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif; user-select: none;
+        }
+
+        body { background-color: var(--bg-color); color: var(--text-color); overflow: hidden; }
+
+        /* 1. إطارات زوتوبيا في الزوايا */
+        .corner-img {
+            position: fixed; top: 20px; width: 80px; height: 80px; object-fit: cover;
+            border-radius: 50%; border: 2px solid var(--accent-soft);
+            box-shadow: 0 0 15px rgba(255, 183, 178, 0.2); z-index: 100;
+        }
+        .right-corner { right: 20px; }
+        .left-corner { left: 20px; }
+
+        /* 2. خلفية متحركة (بدون تقطيع بالـ CSS الصافي) */
+        .bg-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .particle {
+            position: absolute; background-color: var(--accent-soft); border-radius: 50%;
+            opacity: 0; bottom: -10px; animation: floatUp linear infinite;
+        }
+        /* أحجام وأماكن وسرعات عشوائية مجهزة مسبقاً لمنع التقطيع */
+        .particle:nth-child(1) { left: 10%; width: 8px; height: 8px; animation-duration: 8s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 25%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 40%; width: 10px; height: 10px; animation-duration: 7s; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 60%; width: 15px; height: 15px; animation-duration: 11s; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 80%; width: 9px; height: 9px; animation-duration: 9s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 90%; width: 14px; height: 14px; animation-duration: 12s; animation-delay: 5s; }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 0.15; }
+            80% { opacity: 0.15; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* 3. نظام الصفحات */
+        .page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; z-index: 10;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); transform: scale(0.95); padding: 20px; overflow-y: auto;
+        }
+        .page.active { opacity: 1; visibility: visible; transform: scale(1); }
+
+        .next-btn {
+            background: transparent; border: 2px solid var(--accent-soft); color: var(--accent-soft);
+            padding: 10px 30px; border-radius: 20px; font-weight: bold; cursor: pointer;
+            margin-top: 30px; font-size: 16px; transition: 0.3s;
+        }
+        .next-btn:hover { background: var(--accent-soft); color: var(--bg-color); box-shadow: 0 0 15px var(--accent-soft); }
+
+        /* صفحة الباسورد */
+        .login-box { background: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; border: 1px solid rgba(255, 183, 178, 0.2); width: 100%; max-width: 400px; }
+        .login-box h2 { font-family: 'Reem Kufi', sans-serif; margin-bottom: 20px; color: var(--accent-soft); }
+        .login-box input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #44354f; background: #251c2e; color: #fff; font-size: 16px; text-align: center; margin-bottom: 20px; outline: none; }
+        .login-box button { background: var(--accent-soft); color: #120d16; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.2s; width: 100%; }
+        .error-msg { color: #ff6b6b; margin-top: 10px; font-size: 14px; display: none; }
+
+        /* 4. الظرف (تم تصليح الأنيميشن والـ 3D) */
+        .envelope-container { position: relative; width: 300px; height: 200px; perspective: 1000px; }
+        .envelope {
+            position: absolute; width: 100%; height: 100%; background: var(--card-bg); border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 183, 178, 0.2);
+        }
+        .flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 100px solid #332640;
+            transform-origin:
